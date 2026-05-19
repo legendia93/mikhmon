@@ -1,0 +1,30 @@
+# Archives
+*.zip
+*.tar.gz
+*.7z
+
+# Legacy / archived sources
+arsip/
+build-and-push.sh.old
+
+# Outdated docs
+DEPLOY-10.10.17.6.md
+DOCKER-BUILD.md
+DOCKER-CHEATSHEET.md
+START-CONTAINERS.md
+
+# Internal worknotes (keep out of public-facing repo)
+docs/konteks.md
+docs/plan/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Local runtime artifacts (should never end up in source)
+**/database/
+*.log

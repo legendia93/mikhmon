@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  mikhmon-v3:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: mikhmon-v3
+    restart: unless-stopped
+    ports:
+      - "8081:80"
+    environment:
+      - TZ=Asia/Jakarta
+    volumes:
+      # Persist database and config
+      - mikhmon-v3-data:/var/www/html/database
+    networks:
+      - mikhmon-net
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost/admin.php"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 40s
+
+volumes:
+  mikhmon-v3-data:
+    driver: local
+
+networks:
+  mikhmon-net:
+    driver: bridge

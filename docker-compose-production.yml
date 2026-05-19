@@ -1,0 +1,41 @@
+services:
+  mikhmon-v3:
+    image: 10.10.17.6:5000/mikhmon-v3:v67.b4
+    container_name: mikhmon-v3
+    restart: unless-stopped
+    environment:
+      - TZ=Asia/Jakarta
+    volumes:
+      - /opt/mikhmon/data-v3:/var/www/html/database
+      - /opt/mikhmon/config-v3/config.php:/var/www/html/include/config.php
+      - /opt/mikhmon/config-v3/quickbt.php:/var/www/html/include/quickbt.php
+    networks:
+      - ssn_gateway
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost/admin.php"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 40s
+
+  mikhmon-v4:
+    image: 10.10.17.6:5000/mikhmon-v4:v67.b4
+    container_name: mikhmon-v4
+    restart: unless-stopped
+    environment:
+      - TZ=Asia/Jakarta
+    volumes:
+      - /opt/mikhmon/data-v4:/var/www/html/database
+      - /opt/mikhmon/config-v4/config.php:/var/www/html/config/config.php
+    networks:
+      - ssn_gateway
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost/admin.php"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 40s
+
+networks:
+  ssn_gateway:
+    external: true
